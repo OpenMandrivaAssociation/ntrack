@@ -33,8 +33,7 @@ BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	libtool
 BuildRequires:	pkgconfig(libnl-3.0)
-BuildRequires:	pkgconfig(python2)
-BuildRequires:	pkgconfig(pygobject-2.0)
+BuildRequires:	python
 BuildRequires:	pkgconfig(Qt5Core)
 
 %description
@@ -114,13 +113,6 @@ Provides:	ntrack-glib-devel = %{version}-%{release}
 %description -n %{devntrackglib}
 Development files (headers and libraries) for ntrack.
 
-%package -n python-%{name}
-Summary:	Python bindings to %{name}
-Group:		Development/Python
-
-%description -n python-%{name}
-Python bindings to %{name}.
-
 %prep
 %setup -q
 %autopatch -p1
@@ -128,8 +120,7 @@ mkdir -p m4
 autoreconf -fi
 
 %build
-export PYTHON=%{__python2}
-%configure --disable-static
+%configure --disable-static --without-pygobject
 %make
 
 %install
@@ -176,7 +167,4 @@ rm -rf %{buildroot}%{_datadir}/doc/ntrack
 %{_includedir}/%{name}/glib/
 %{_libdir}/pkgconfig/libntrack-glib.pc
 %{_libdir}/libntrack-glib.so
-
-%files -n python-%{name}
-%{_libdir}/python*/site-packages/pyntrack.so
 
