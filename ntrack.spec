@@ -33,6 +33,8 @@ BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires:	libtool
 BuildRequires:	pkgconfig(libnl-3.0)
+BuildRequires:	pkgconfig(glib-2.0)
+BuildRequires:	pkgconfig(gobject-2.0)
 BuildRequires:	python
 BuildRequires:	pkgconfig(Qt5Core)
 
