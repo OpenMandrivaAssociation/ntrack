@@ -122,6 +122,8 @@ mkdir -p m4
 autoreconf -fi
 
 %build
+# glib is built with -Werror. Current clang rejects glib's __COUNTER__ and a pointer-to-enum cast.
+export CFLAGS="%{optflags} -Wno-error"
 %configure --disable-static --without-pygobject
 %make
 
